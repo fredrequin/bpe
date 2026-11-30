@@ -60,8 +60,8 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
    }
 
    if((PtrCoding->RateReached == TRUE) &&
-      (PtrCoding->DecodingStopLocations.BlockNoStopDecoding != -1)
-      &&(PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1))
+      (PtrCoding->DecodingStopLocations.BlockNumStopDecoding != NO_DECODING_STOP)
+      &&(PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP))
       {
          // adjust DC and AC componets.
                // integer and floating wavelet, we have two differenet strategies.
@@ -96,11 +96,11 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
             {
                 for (i = 0; i < TotalBlocks; i++)
                 {
-                  if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_1;
                   }
-                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_2;
                   }
@@ -123,7 +123,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else  //parent
                          {
-                            if (i <  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i <  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                                // have to make a decision if the pixels is newly selected at this stage.
                                // If it is, then add the beta1,
@@ -143,7 +143,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                                // have to make a decision if the pixels is newly selected at this stage.
                                // If it is, then add the beta1,
@@ -256,7 +256,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else
                          {
-                            if (i<  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i<  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
 
                                if  ((uint32_t)labs(BlockCodingInfo[i].PtrBlockAddress[m][n])  >  BitPlaneCheck) // not newly selected.
@@ -274,7 +274,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                                refinement = beta_2;
                                if(BlockCodingInfo[i].PtrBlockAddress[m][n] > 0)
@@ -527,7 +527,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else
                          {
-                            if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
 
                            if  ((uint32_t)labs(BlockCodingInfo[i].PtrBlockAddress[m][n])  >  BitPlaneCheck) // not newly selected.
@@ -545,7 +545,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else   if(i > PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else   if(i > PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                               refinement = beta_2;
                                if(BlockCodingInfo[i].PtrBlockAddress[m][n] > 0)
@@ -559,7 +559,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                             }
 
-                            else // i == PtrCoding->DecodingStopLocations.BlockNoStopDecoding  stopped at stage 3, gradnchildren
+                            else // i == PtrCoding->DecodingStopLocations.BlockNumStopDecoding  stopped at stage 3, gradnchildren
                             { // grandchildren
 
                                if( PtrCoding->DecodingStopLocations.X_LocationStopDecoding < 4) // stop at upper right block
@@ -1516,16 +1516,16 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
             {
                for (i = 0; i < TotalBlocks; i ++)
                {
-                  if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_1;
                   }
-                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_2;
                   }
 
-                  if (i <  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i <  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      for (m = 0; m < BLOCK_SIZE; m++)
                         for (n = 0; n < BLOCK_SIZE; n++)
@@ -1546,7 +1546,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                               BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                         }
                   }
-                  else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
 
                      for (m = 0; m < BLOCK_SIZE; m++)
@@ -2859,10 +2859,9 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                beta_1 = (float)((1 << ( PtrCoding->DecodingStopLocations.BitPlaneStopDecoding - 1)) - 0.5);
                beta_2 = (float)((1 << ( PtrCoding->DecodingStopLocations.BitPlaneStopDecoding )) - 0.5);
             }
-            else
+            else // PtrCoding->DecodingStopLocations.BitPlaneStopDecoding == 0
             {
-               beta_1 = 0;
-               if (PtrCoding->DecodingStopLocations.BitPlaneStopDecoding == 0)
+               beta_1 = 0.0;
                beta_2 = 0.5;
             }
 
@@ -2872,9 +2871,9 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                 for (i = 0; i < TotalBlocks; i ++)
                 {
 
-                  if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                      refinement = beta_1;
-                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                      refinement = beta_2;
 
                    for (m = 0; m < BLOCK_SIZE; m++)
@@ -2896,7 +2895,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else  //parent
                          {
-                            if (i <  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i <  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                                // have to make a decision if the pixels is newly selected at this stage.
                                // If it is, then add the beta1,
@@ -2916,7 +2915,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                                // have to make a decision if the pixels is newly selected at this stage.
                                // If it is, then add the beta1,
@@ -3029,7 +3028,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else
                          {
-                            if (i<  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i<  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
 
                                if  ((uint32_t)labs(BlockCodingInfo[i].PtrBlockAddress[m][n])  >  BitPlaneCheck) // not newly selected.
@@ -3047,7 +3046,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
 
                                   refinement = beta_2;
@@ -3303,7 +3302,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                          }
                          else
                          {
-                            if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
 
                            if  ((uint32_t)labs(BlockCodingInfo[i].PtrBlockAddress[m][n])  >  BitPlaneCheck) // not newly selected.
@@ -3321,7 +3320,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                else if(BlockCodingInfo[i].PtrBlockAddressFloating[m][n] < 0)
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                            }
-                            else   if(i > PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                            else   if(i > PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                             {
                               refinement = beta_2;
                                if(BlockCodingInfo[i].PtrBlockAddress[m][n] > 0)
@@ -3335,7 +3334,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                                   BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                             }
 
-                            else // i == PtrCoding->DecodingStopLocations.BlockNoStopDecoding  stopped at stage 3, gradnchildren
+                            else // i == PtrCoding->DecodingStopLocations.BlockNumStopDecoding  stopped at stage 3, gradnchildren
                             { // grandchildren
 
                                if( PtrCoding->DecodingStopLocations.X_LocationStopDecoding < 4) // stop at upper right block
@@ -4292,16 +4291,16 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
             {
                for (i = 0; i < TotalBlocks; i++)
                {
-                  if (i < PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i < PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_1;
                   }
-                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else  if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      refinement = beta_2;
                   }
 
-                  if (i <  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  if (i <  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
                      for (m = 0; m < BLOCK_SIZE; m++)
                         for (n = 0; n < BLOCK_SIZE; n++)
@@ -4322,7 +4321,7 @@ void AdjustOutPut(StructCodingPara * PtrCoding, BitPlaneBits * BlockCodingInfo)/
                               BlockCodingInfo[i].PtrBlockAddressFloating[m][n] -= refinement;
                         }
                   }
-                  else if (i >  PtrCoding->DecodingStopLocations.BlockNoStopDecoding)
+                  else if (i >  PtrCoding->DecodingStopLocations.BlockNumStopDecoding)
                   {
 
                      for (m = 0; m < BLOCK_SIZE; m++)

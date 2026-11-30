@@ -99,6 +99,8 @@ typedef unsigned char BOOL;
 #define BYTE_SEGMENT_SIZE       (1 << 27)
 #define BYTE_SEGMENT_MAX        (BYTE_SEGMENT_SIZE - 8)
 
+#define NO_DECODING_STOP        (-1)
+
 //////////////////////////////////////////////////////////////////////////////
 
 typedef struct BITSTREAM
@@ -275,14 +277,15 @@ typedef union HEADERUNION {
 }HeaderStruct;
 
 
-typedef struct STR_STOPLOCATION {
-   char BitPlaneStopDecoding; // for find adjustment.
-   long BlockNoStopDecoding;
-   short TotalBitsReadThisTime;
-   BOOL LocationFind;
-   char X_LocationStopDecoding;
-   char Y_LocationStopDecoding;
-   unsigned char stoppedstage;
+typedef struct STR_STOPLOCATION
+{
+   int8_t  BitPlaneStopDecoding; // for find adjustment.
+   int32_t BlockNumStopDecoding;
+   short   TotalBitsReadThisTime;
+   BOOL    LocationFind;
+   int8_t  X_LocationStopDecoding;
+   int8_t  Y_LocationStopDecoding;
+   uint8_t stoppedstage;
 }StrStopLocation;
 
 

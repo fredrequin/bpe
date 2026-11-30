@@ -101,11 +101,11 @@ void HeaderInilization(StructCodingPara *Ptr)
    strcpy(Ptr->InputFile, "");
    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    // these are to record the partial decoding positon.
-   Ptr->DecodingStopLocations.BitPlaneStopDecoding = -1; // for find adjustment.
-   Ptr->DecodingStopLocations.BlockNoStopDecoding = -1;
+   Ptr->DecodingStopLocations.BitPlaneStopDecoding = NO_DECODING_STOP; // for find adjustment.
+   Ptr->DecodingStopLocations.BlockNumStopDecoding = NO_DECODING_STOP;
    Ptr->DecodingStopLocations.LocationFind = FALSE;
-   Ptr->DecodingStopLocations.X_LocationStopDecoding = -1;
-   Ptr->DecodingStopLocations.Y_LocationStopDecoding = -1;
+   Ptr->DecodingStopLocations.X_LocationStopDecoding = NO_DECODING_STOP;
+   Ptr->DecodingStopLocations.Y_LocationStopDecoding = NO_DECODING_STOP;
    Ptr->DecodingStopLocations.stoppedstage = 10;
 
 
@@ -356,11 +356,11 @@ void HeaderReadin(StructCodingPara *PtrCoding)
    }
 
 
-   PtrCoding->DecodingStopLocations.BitPlaneStopDecoding = -1;
-   PtrCoding->DecodingStopLocations.BlockNoStopDecoding = -1;
+   PtrCoding->DecodingStopLocations.BitPlaneStopDecoding = NO_DECODING_STOP;
+   PtrCoding->DecodingStopLocations.BlockNumStopDecoding = NO_DECODING_STOP;
    PtrCoding->DecodingStopLocations.LocationFind = FALSE;
-   PtrCoding->DecodingStopLocations.X_LocationStopDecoding = -1;
-   PtrCoding->DecodingStopLocations.Y_LocationStopDecoding  = -1;
+   PtrCoding->DecodingStopLocations.X_LocationStopDecoding = NO_DECODING_STOP;
+   PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = NO_DECODING_STOP;
 }
 
 

@@ -285,10 +285,10 @@ void StagesDeCodingGaggles1(StructCodingPara *PtrCoding,
                   }
                   CodeOptionsAllGaggles[counter - 2] = (uint8_t) temp_DWORD;
 
-                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                      && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                   {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
                      PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = 1;
                      PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -299,10 +299,10 @@ void StagesDeCodingGaggles1(StructCodingPara *PtrCoding,
 
             RiceDecoding(&temp_DWORD, counter, CodeOptionsAllGaggles, PtrCoding);
 
-            if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+            if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
             {
-               PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+               PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
                PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = 1;
                PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -340,10 +340,10 @@ void StagesDeCodingGaggles1(StructCodingPara *PtrCoding,
                      if (temp_DWORD == NEGATIVE_SIGN)
                         BlockCodingInfo[BlockSeq].PtrBlockAddress[temp_x][temp_y] =
                         -BlockCodingInfo[BlockSeq].PtrBlockAddress[temp_x][temp_y];
-                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                         && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                      {
-                        PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                        PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x;
                         PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y;
                         PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -360,7 +360,7 @@ void StagesDeCodingGaggles1(StructCodingPara *PtrCoding,
                if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                  PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                  PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                   PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x;
                   PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y;
                   PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -444,10 +444,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
             counter ++;
       }
 
-      if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+      if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
          && PtrCoding->RateReached == TRUE && (!PtrCoding->DecodingStopLocations.LocationFind))
       {
-         PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+         PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
          PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
          PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = 2;
          PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -463,10 +463,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
          BitsRead(PtrCoding, &Temp_Word, 1);
          BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranB = (uint8_t)Temp_Word;
 
-         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
             && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
          {
-            PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+            PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
             PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
             PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = 2;
             PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -496,10 +496,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
                }
                CodeOptionsAllGaggles[counter - 2] = (uint8_t) TempWord;
 
-               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                  PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                  PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                   if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranD & 0x4) == 0)
                   {
                      PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -524,10 +524,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
 
          RiceDecoding(&TempWord, counter, CodeOptionsAllGaggles, PtrCoding);
 
-         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
             && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
          {
-            PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+            PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
             if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranD & 0x4) == 0)
             {
                PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -611,10 +611,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
                      }
                      CodeOptionsAllGaggles[counter - 2] = (uint8_t) TempWord;
 
-                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                            && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                         {
-                           PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                           PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                            if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranD & 0x4) == 0)
                            {
                               PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -638,10 +638,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
                }
 
                RiceDecoding(&TempWord, counter, CodeOptionsAllGaggles, PtrCoding);
-               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranD & 0x4) == 0)
                      {
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -686,10 +686,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
                            if (TempWord == NEGATIVE_SIGN)
                               BlockCodingInfo[BlockSeq].PtrBlockAddress[i][p] = - BlockCodingInfo[BlockSeq].PtrBlockAddress[i][p];
 
-                           if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                           if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                               && PtrCoding->RateReached == TRUE && (!PtrCoding->DecodingStopLocations.LocationFind))
                            {
-                              PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                              PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                               PtrCoding->DecodingStopLocations.X_LocationStopDecoding = i;
                               PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = p;
                               PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -705,10 +705,10 @@ void StagesDeCodingGaggles2(StructCodingPara *PtrCoding,
                      }
                      t ++;
 
-                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                         && PtrCoding->RateReached == TRUE && (!PtrCoding->DecodingStopLocations.LocationFind))
                      {
-                        PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                        PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = i;
                         PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = p;
                         PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -814,10 +814,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
                }
                CodeOptionsAllGaggles[counter - 2] = (uint8_t) TempWord;
 
-               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+               if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranGi  & 0x4) == 0)
                      {
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -842,10 +842,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
 
          RiceDecoding(&TempWord, counter, CodeOptionsAllGaggles, PtrCoding);
 
-         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranGi  & 0x4) == 0)
                      {
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -928,10 +928,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
                   }
                   CodeOptionsAllGaggles[counter - 2] = (uint8_t) TempWord;
 
-                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                      && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                   {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranGi  & 0x4) == 0)
                      {
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -957,10 +957,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
             RiceDecoding(&TempWord, counter, CodeOptionsAllGaggles, PtrCoding);
 
 
-            if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+            if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                   && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      if((BlockCodingInfo[BlockSeq].StrPlaneHitHistory.TranGi  & 0x4) == 0)
                      {
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 0;
@@ -1000,10 +1000,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
          }
       }
 
-      if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+      if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
          && PtrCoding->RateReached == TRUE && (!PtrCoding->DecodingStopLocations.LocationFind))
       {
-         PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+         PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
          PtrCoding->DecodingStopLocations.X_LocationStopDecoding = 4;
          PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = 0;
          PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -1053,7 +1053,7 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
                         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
                            && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                         {
-                              PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                              PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                               PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x;
                               PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y;
                               PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -1064,10 +1064,10 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
 
                   RiceDecoding(&TempWord, counter, CodeOptionsAllGaggles, PtrCoding);
 
-                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                  if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                      && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                   {
-                     PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                     PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                      PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x;
                      PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y;
                      PtrCoding->DecodingStopLocations.LocationFind = TRUE;
@@ -1102,18 +1102,18 @@ void StagesDeCodingGaggles3(StructCodingPara *PtrCoding,
                         if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
                            && PtrCoding->RateReached == TRUE && !PtrCoding->DecodingStopLocations.LocationFind)
                         {
-                           PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                           PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                            PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x + p / 2;
                            PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y + p % 2;
                            PtrCoding->DecodingStopLocations.LocationFind = TRUE;
                            return;
                         }
                      }
-                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != -1)
+                     if ((PtrCoding->DecodingStopLocations.BitPlaneStopDecoding != NO_DECODING_STOP)
                         && PtrCoding->RateReached == TRUE
                         && (!PtrCoding->DecodingStopLocations.LocationFind ))
                      {
-                        PtrCoding->DecodingStopLocations.BlockNoStopDecoding = BlockSeq;
+                        PtrCoding->DecodingStopLocations.BlockNumStopDecoding = BlockSeq;
                         PtrCoding->DecodingStopLocations.X_LocationStopDecoding = temp_x + p / 2;
                         PtrCoding->DecodingStopLocations.Y_LocationStopDecoding = temp_y + p % 2;
                         PtrCoding->DecodingStopLocations.LocationFind = TRUE;
