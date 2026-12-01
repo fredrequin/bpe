@@ -272,28 +272,28 @@ void ACBpeEncoding(StructCodingPara *PtrCoding,    BitPlaneBits *BlockInfo)
 
 void CheckUsefill(StructCodingPara * PtrCoding)
 {
+    int32_t max_bits_limit = PtrCoding->PtrHeader->Header.Part2.SegByteLimit_27Bits;
+    
+    if (max_bits_limit != 0 && PtrCoding->PtrHeader->Header.Part2.UseFill == TRUE)
+    {
+        uint32_t tmp;
 
-   if(PtrCoding->PtrHeader->Header.Part2.SegByteLimit_27Bits != 0
-      && PtrCoding->PtrHeader->Header.Part2.UseFill == TRUE)
-   {
-      if((PtrCoding->PtrHeader->Header.Part2.SegByteLimit_27Bits << 3) <
-         PtrCoding->Bits->SegBitCounter)
-      {
-         int RemainderBits = 0;
-         uint32_t TempWord = 0;
-         RemainderBits = PtrCoding->Bits->SegBitCounter
-            - (PtrCoding->PtrHeader->Header.Part2.SegByteLimit_27Bits <<3);
+        max_bits_limit <<= 3;
+        max_bits_limit -= PtrCoding->Bits->SegBitCounter;
+        
+        while (max_bits_limit > 32)
+        {
+            BitsRead(PtrCoding, &tmp, 32);
+            max_bits_limit -= 32;
+        }
 
-         while(RemainderBits > 0)
-         {
-            BitsRead(PtrCoding, &TempWord, 1);
-            if(PtrCoding->SegmentFull == TRUE)
-               return;
-         }
-      }
-   }
-   return;
-
+        while (max_bits_limit > 0)
+        {
+            BitsRead(PtrCoding, &tmp, 1);
+            max_bits_limit --;
+        }
+    }
+    return;
 }
 
 
