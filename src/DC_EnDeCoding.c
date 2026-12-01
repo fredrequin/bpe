@@ -17,6 +17,7 @@ Nov. 3, 2006
 #include <math.h>
 #include <stdlib.h>
 #include "global.h"
+#include "vectors.h"
 
 extern void HeaderOutput(StructCodingPara *PtrCoding);
 
@@ -377,6 +378,125 @@ void DPCM_DCMapper(BitPlaneBits *BlockInfo,
    return;
 }
 
+/*
+ * Coding order of the 63 AC coefficients of a block, used for the test vectors
+ * (CCSDS 122.0-B-2, 4.1 and table 4-1; it is also the order of stage 4):
+ *
+ *   p0 p1 p2                     parents     (level 3: HL3, LH3, HH3)
+ *   C0[4] C1[4] C2[4]            children    (level 2: HL2, LH2, HH2)
+ *   H00[4] .. H03[4]             grandchildren of family 0 (HL1)
+ *   H10[4] .. H13[4]             grandchildren of family 1 (LH1)
+ *   H20[4] .. H23[4]             grandchildren of family 2 (HH1)
+ *
+ * Each group of 4 is a 2x2 square read row by row. The table gives the
+ * (row, column) position of each coefficient in the 8x8 regrouped block built
+ * by CoeffRegroup(), whose layout is:
+ *
+ *        col 0   1   2   3   4   5   6   7
+ *   row 0    DC  p0  C0  C0  H00 H00 H01 H01
+ *       1    p1  p2  C0  C0  H00 H00 H01 H01
+ *       2    C1  C1  C2  C2  H02 H02 H03 H03
+ *       3    C1  C1  C2  C2  H02 H02 H03 H03
+ *       4    H10 H10 H11 H11 H20 H20 H21 H21
+ *       5    H10 H10 H11 H11 H20 H20 H21 H21
+ *       6    H12 H12 H13 H13 H22 H22 H23 H23
+ *       7    H12 H12 H13 H13 H22 H22 H23 H23
+ *
+ * Not static: also used by FloatVectors() in waveletbpe.c.
+ */
+const uint8_t ac_order[63][2] =
+{
+   /* parents p0 (HL3), p1 (LH3), p2 (HH3) */
+   {0,1},
+   {1,0},
+   {1,1},
+   /* children C0 (HL2), C1 (LH2), C2 (HH2) */
+   {0,2}, {0,3},
+   {1,2}, {1,3},
+
+   {2,0}, {2,1},
+   {3,0}, {3,1},
+
+   {2,2}, {2,3},
+   {3,2}, {3,3},
+   /* grandchildren H00 H01 H02 H03 (HL1) */
+   {0,4}, {0,5},
+   {1,4}, {1,5},
+
+   {0,6}, {0,7},
+   {1,6}, {1,7},
+
+   {2,4}, {2,5},
+   {3,4}, {3,5},
+
+   {2,6}, {2,7},
+   {3,6}, {3,7},
+   /* grandchildren H10 H11 H12 H13 (LH1) */
+   {4,0}, {4,1},
+   {5,0}, {5,1},
+
+   {4,2}, {4,3},
+   {5,2}, {5,3},
+
+   {6,0}, {6,1},
+   {7,0}, {7,1},
+
+   {6,2}, {6,3},
+   {7,2}, {7,3},
+   /* grandchildren H20 H21 H22 H23 (HH1) */
+   {4,4}, {4,5},
+   {5,4}, {5,5},
+
+   {4,6}, {4,7},
+   {5,6}, {5,7},
+   
+   {6,4}, {6,5},
+   {7,4}, {7,5},
+
+   {6,6}, {6,7},
+   {7,6}, {7,7}
+};
+
+/*
+ * Writes the test vectors of the current segment. Called by DCEncoding() once
+ * BitDepthDC, BitDepthAC and the BitDepthAC_Block of every block are known,
+ * i.e. just before the segment header is written.
+ *
+ * Per segment : S, BitDepthDC, BitDepthAC.
+ * Per block   : DC, 63 AC (coding order, see ac_order), BitDepthAC_Block.
+ *
+ * The header fields are coded modulo 2^20 (S) and modulo 32 (BitDepthDC): the
+ * vectors give the true values, i.e. what the hardware computes before the
+ * truncation to the header field width.
+ */
+static void SegmentVectors(StructCodingPara *PtrCoding, BitPlaneBits *BlockInfo)
+{
+   uint32_t S           = PtrCoding->PtrHeader->Header.Part3.S_20Bits;
+   uint32_t bitdepth_dc = PtrCoding->PtrHeader->Header.Part1.BitDepthDC_5Bits;
+   uint32_t i, k;
+
+   if (S == 0)
+      S = 1u << 20;              /* field value 0 means 2^20 blocks */
+   if (bitdepth_dc == 0)
+      bitdepth_dc = 32;          /* field value 0 means 32 bits     */
+
+   vec_segment_begin();          /* "# segment <n>" in every file */
+   vec_put(VEC_SEG_S, S);
+   vec_put(VEC_SEG_BITDEPTH_DC, bitdepth_dc);
+   vec_put(VEC_SEG_BITDEPTH_AC, PtrCoding->PtrHeader->Header.Part1.BitDepthAC_5Bits);
+
+   for (i = 0; i < S; i++)
+   {
+      long **blk = BlockInfo[i].PtrBlockAddress;   /* 8 rows of the 8x8 regrouped block */
+
+      vec_put(VEC_DWT_DC, blk[0][0]);
+      vec_block_begin(VEC_DWT_AC, i);              /* "# segment <n> block <i> ..." */
+      for (k = 0; k < 63; k++)
+         vec_put(VEC_DWT_AC, blk[ac_order[k][0]][ac_order[k][1]]);
+      vec_put(VEC_BLK_BITDEPTH_AC, BlockInfo[i].BitMaxAC);
+   }
+}
+
 void DCEncoding(StructCodingPara *PtrCoding,
              long **BlockString,
              BitPlaneBits *BlockInfo)
@@ -493,6 +613,10 @@ void DCEncoding(StructCodingPara *PtrCoding,
    // exactly the same ns, which can be used for the shifting operation of DC values.
    BitDepthDC = PtrCoding->PtrHeader->Header.Part1.BitDepthDC_5Bits;
    BitDepthAC = PtrCoding->PtrHeader->Header.Part1.BitDepthAC_5Bits;
+
+   /* Test vectors (option -v): the bit depths of the segment are now known */
+   if (vec_enabled())
+      SegmentVectors(PtrCoding, BlockInfo);
 
    HeaderOutput(PtrCoding);
 

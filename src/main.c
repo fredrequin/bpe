@@ -21,6 +21,7 @@ March 9, 2008
 #include <time.h>
 #include "getopt.h"
 #include "global.h"
+#include "vectors.h"
 
 //#define DEMO
 
@@ -56,6 +57,7 @@ void Usage()
    fprintf(stderr, "[-m]: Set DCStop. By default it is 0 (disabled).\n");
    fprintf(stderr, "[-n]: Set Stage Stop (0-3). By default is 3 (all).\n");
    fprintf(stderr, "[-p]: Set Biplane Stop. By default is 0 (all).\n");
+   fprintf(stderr, "[-v]: directory where test vectors are written (encoder only).\n");
  //fprintf(stderr, "[-a]: Set alternative Stage Stop mode. By default is 0 (standard).\n");
    fprintf(stderr, "\n");
    fprintf(stderr, "eg 1: bpe -e sensin.img -o codes -r 1.0 -w 256 -h 256 -s 256  \n");
@@ -101,6 +103,7 @@ int main(int argc, char **argv)
     char i = 0;
     long TotalPixels = 0;
     char StringBuffer[MAX_FILE_NAME_SIZE]  = {""};
+    char VectorDir[MAX_FILE_NAME_SIZE] = {""};
 
     StructCodingPara *PtrCoding = NULL;
 
@@ -118,7 +121,7 @@ int main(int argc, char **argv)
     //*********************************************************
 
     StringBuffer[MAX_FILE_NAME_SIZE-1] = '\0';
-    while ((i = getopt(argc, argv, "e:d:o:r:h:w:b:f:t:s:g:l:k:m:n:p:a:")) != EOF)
+    while ((i = getopt(argc, argv, "e:d:o:r:h:w:b:f:t:s:g:l:k:m:n:p:a:v:")) != EOF)
     {
         switch (i)
         {
@@ -134,6 +137,12 @@ int main(int argc, char **argv)
                 BoolDeCoder = TRUE; // decoder
                 strncpy(PtrCoding->InputFile, optarg, MAX_FILE_NAME_SIZE);
                 PtrCoding->InputFile[MAX_FILE_NAME_SIZE-1] = '\0';
+                break;
+            }
+            case 'v':   // test vectors directory (encoder)
+            {
+                strncpy(VectorDir, optarg, MAX_FILE_NAME_SIZE);
+                VectorDir[MAX_FILE_NAME_SIZE-1] = '\0';
                 break;
             }
             case 'o':
@@ -295,7 +304,12 @@ int main(int argc, char **argv)
         // record the encoding time.
         t0 = time(NULL);
         c0 = clock();
+        /* Test vectors (option -v): the float files are only created for the float DWT */
+        if (VectorDir[0] != '\0' &&
+            vec_open(VectorDir, PtrCoding->PtrHeader->Header.Part4.DWTType == FLOAT_WAVELET) != 0)
+            ErrorMsg(BPE_FILE_ERROR);
         EncoderEngine(PtrCoding);
+        vec_close();
         c1 = clock();
         t1 = time(NULL);
     

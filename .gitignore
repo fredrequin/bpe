@@ -2,5 +2,6 @@
 *.122
 *.122i
 *.122f
-bin/bpe
-bin/bpe.exe
+*.hex
+./bin/bpe
+./bin/bpe.exe

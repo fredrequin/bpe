@@ -17,6 +17,7 @@ Nov. 3, 2006
 
 #include <stdlib.h>
 #include "global.h"
+#include "vectors.h"
 
 extern void CoeffRegroupF97(float **TransformedImage,
               int rows,
@@ -210,6 +211,48 @@ void CoefficientsScaling(int **transformed,
          transformed[i][j] = transformed[i][j] *  scales[9];
 }
 
+/* Coding order of the 63 AC coefficients in a regrouped 8x8 block, defined
+   and documented in DC_EnDeCoding.c */
+extern const uint8_t ac_order[63][2];
+
+/*
+ * Test vectors of the float DWT: coefficients before rounding to integers.
+ *
+ * Called by DWT_() after CoeffRegroupF97(), so 'coef' has the same 8x8 block
+ * layout as the integer coefficients. The segments are not known yet at this
+ * point (they are built later by EncoderEngine()), so the segment and block
+ * numbers are computed here: blocks are taken in raster order and grouped by
+ * S, the last segment being possibly shorter. This is the same split as the
+ * one done by EncoderEngine(), so the separators match the other files.
+ */
+static void FloatVectors(StructCodingPara *PtrCoding, float **coef, int rows, int cols)
+{
+   uint32_t       S              = PtrCoding->PtrHeader->Header.Part3.S_20Bits;
+   const uint32_t blocks_per_row = (uint32_t)cols / 8;
+   const uint32_t total          = ((uint32_t)rows / 8) * blocks_per_row;
+   uint32_t b, k;
+
+   if (S == 0)
+      S = 1u << 20;                         /* S is coded mod 2^20 */
+
+   for (b = 0; b < total; b++)              /* b: block index in the image */
+   {
+      const uint32_t r = (b / blocks_per_row) * 8;   /* top-left corner of the block */
+      const uint32_t c = (b % blocks_per_row) * 8;
+
+      if (b % S == 0)                       /* first block of a segment */
+      {
+         vec_comment(VEC_DWT_DC_FLOAT, "segment %u", b / S);
+         vec_comment(VEC_DWT_AC_FLOAT, "segment %u", b / S);
+      }
+      vec_comment(VEC_DWT_AC_FLOAT, "segment %u block %u (image block %u)", b / S, b % S, b);
+
+      vec_put_float(VEC_DWT_DC_FLOAT, coef[r][c]);
+      for (k = 0; k < 63; k++)
+         vec_put_float(VEC_DWT_AC_FLOAT, coef[r + ac_order[k][0]][c + ac_order[k][1]]);
+   }
+}
+
 void DWT_(StructCodingPara *PtrCoding,
         int **imgin,
         int **img_wav)
@@ -247,11 +290,18 @@ void DWT_(StructCodingPara *PtrCoding,
 
             }
 
-         CoeffRegroupF97(f97_Transed,
-            PtrCoding->ImageRows + PtrCoding->PtrHeader->Header.Part1.PadRows_3Bits,
-            PtrCoding->ImageWidth + PtrCoding->PadCols_3Bits);
-            //   free(f97_Transed);
-               break;
+         /* Test vectors (option -v): coefficients before rounding. CoeffRegroupF97()
+            is only needed for them: the BPE works on the rounded integer coefficients,
+            which are regrouped by CoeffRegroup() at the end of this function. */
+         if (vec_enabled())
+         {
+            CoeffRegroupF97(f97_Transed, PadRows, PadCols);
+            FloatVectors(PtrCoding, f97_Transed, PadRows, PadCols);
+         }
+         for(i = 0; i < PadRows; i++)
+            free(f97_Transed[i]);
+         free(f97_Transed);
+         break;
       }
    case INTEGER_WAVELET: // integer 9-7
       {
