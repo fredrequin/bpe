@@ -97,8 +97,8 @@ void HeaderInilization(StructCodingPara *Ptr)
    Ptr->Bits->F_Bits = NULL;
    Ptr->SegmentFull = FALSE;
    Ptr->RateReached = FALSE;
-   strcpy(Ptr->CodingOutputFile, "");
-   strcpy(Ptr->InputFile, "");
+   Ptr->InputFile[0] = '\0';
+   Ptr->CodingOutputFile[0] = '\0';
    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    // these are to record the partial decoding positon.
    Ptr->DecodingStopLocations.BitPlaneStopDecoding = NO_DECODING_STOP; // for find adjustment.
@@ -402,6 +402,6 @@ void HeaderUpdate(HeaderStruct * HeaderStr)
       HeaderStr->Header.Part4.DWTType = INTEGER_WAVELET;
    }
 
-   if (HeaderStr->Header.Part3.S_20Bits < 16)
+   if (HeaderStr->Header.Part3.S_20Bits < SEGMENT_S_MIN)
       ErrorMsg(BPE_INVALID_HEADER);
 }

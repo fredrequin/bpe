@@ -24,9 +24,9 @@ include this file*/
 #define FALSE 0
 #define MAX_SYMBOLS_IN_BLOCK 22
 
-#define INTEGER_WAVELET 1
-#define FLOAT_WAVELET 0
-#define GAGGLE_SIZE 16
+#define INTEGER_WAVELET (1)
+#define FLOAT_WAVELET   (0)
+#define GAGGLE_SIZE     (16)
 
 #define NOTRANSPOSE 0
 #define TRANSPOSE 1
@@ -85,17 +85,18 @@ typedef unsigned char BOOL;
 
 
 // restrictions on the coding parameters
-#define IMAGE_WIDTH_MAX (1 << 20)
-#define IMAGE_WIDTH_MIN 17
-#define IMAGE_ROWS_MIN 17
-#define SEGMENT_S_MIN 16
-#define SEGMENT_S_MAX (1 << 20)
+#define IMAGE_WIDTH_MAX     (1 << 20)
+#define IMAGE_WIDTH_MIN     (17)
+#define IMAGE_ROWS_MIN      (17)
+
+#define SEGMENT_S_MIN       (16)
+#define SEGMENT_S_MAX       (1 << 20)
+#define SEGMENT_S_MSK       (SEGMENT_S_MAX - 1)
+
 #define SEGBYTE_MAX (1 << 27)
 #define DCDEPTH_MAX (1 << 5)
 #define ACDEPTH_MAX (1 << 5)
 
-#define BLOCK_SEGMENT_SIZE      (1 << 20)
-#define BLOCK_SEGMENT_MASK      (BLOCK_SEGMENT_SIZE - 1)
 #define BYTE_SEGMENT_SIZE       (1 << 27)
 #define BYTE_SEGMENT_MAX        (BYTE_SEGMENT_SIZE - 8)
 
