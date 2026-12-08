@@ -296,6 +296,10 @@ Parameters:
 [-m]: Set DCStop. By default it is 0 (disabled).
 [-n]: Set Stage Stop (0-3). By default is 3 (all).
 [-p]: Set Biplane Stop. By default is 0 (all).
+[-v]: directory where test vectors are written (encoder only, see src/vectors.h).
+[-j]: bit plane engines of the hardware encoder: number (1-16, default 4), then 'i' for
+      interleaved gaggles (default: contiguous), e.g. -j 4 or -j 4i. Sets the sub-streams
+      of the segment and their test vectors (see src/substream.h), never the coded stream.
 
 eg 1: bpe -e sensin.img -o codes -r 1.0 -w 256 -h 256 -s 256
 eg 2: bpe -d codes -o ss.img

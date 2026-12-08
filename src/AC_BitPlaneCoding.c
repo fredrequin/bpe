@@ -19,6 +19,7 @@ Nov. 3, 2006
 #include <stdlib.h>
 #include <math.h>
 #include "global.h"
+#include "substream.h"
 
 extern void BlockScanEncode(StructCodingPara *PtrCoding,     BitPlaneBits *BlockInfo);
 
@@ -246,7 +247,11 @@ void ACBpeEncoding(StructCodingPara *PtrCoding,    BitPlaneBits *BlockInfo)
          {
             // output the DC bits that have been shifted out
             for (i = 0; i < PtrCoding->PtrHeader->Header.Part3.S_20Bits; i++)
+            {
+               // Sub-stream of the bit plane engine of this block (hardware encoder, see substream.h)
+               sub_select(PtrCoding, 0, (uint32_t)i);
                BitsOutput(PtrCoding, ((BlockInfo[i].DCRemainder >> (BitPlane - 1)) & 0x01), 1);
+            }
          }
 
 /////////////////////////////////////////////////////////////////////////

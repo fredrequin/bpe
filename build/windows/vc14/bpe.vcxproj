@@ -131,12 +131,16 @@
     <ClCompile Include="..\..\..\src\PatternCoding.c" />
     <ClCompile Include="..\..\..\src\ricecoding.c" />
     <ClCompile Include="..\..\..\src\StagesCodingGaggles.c" />
+    <ClCompile Include="..\..\..\src\substream.c" />
+    <ClCompile Include="..\..\..\src\vectors.c" />
     <ClCompile Include="..\..\..\src\waveletbpe.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\getopt.h" />
     <ClInclude Include="..\..\..\src\global.h" />
     <ClInclude Include="..\..\..\src\tailor.h" />
+    <ClInclude Include="..\..\..\src\substream.h" />
+    <ClInclude Include="..\..\..\src\vectors.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

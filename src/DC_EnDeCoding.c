@@ -17,6 +17,7 @@ Nov. 3, 2006
 #include <math.h>
 #include <stdlib.h>
 #include "global.h"
+#include "substream.h"
 #include "vectors.h"
 
 extern void HeaderOutput(StructCodingPara *PtrCoding);
@@ -619,6 +620,7 @@ void DCEncoding(StructCodingPara *PtrCoding,
       SegmentVectors(PtrCoding, BlockInfo);
 
    HeaderOutput(PtrCoding);
+   sub_header_end(PtrCoding);   /* BPE_RATE_ERROR if the header reaches the byte limit */
 
    if (PtrCoding->SegmentFull == TRUE)
       ErrorMsg(BPE_RATE_ERROR);

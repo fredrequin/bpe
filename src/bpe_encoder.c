@@ -18,6 +18,7 @@ Nov. 3, 2006
 #include <stdlib.h>
 #include <stdio.h>
 #include "global.h"
+#include "substream.h"
 
 extern void DWT_(StructCodingPara *, int **, int **);
 
@@ -437,7 +438,11 @@ void EncoderEngine(StructCodingPara * PtrCoding)
 ///////////////////////////////////////////////////////////////////////////
       BlockCodingInfo = (BitPlaneBits *)calloc(PtrCoding->PtrHeader->Header.Part3.S_20Bits,   sizeof(BitPlaneBits));
 //********************************* 2. DC and AC encoding   *************************/
+      // The segment is made of sub-streams, as in the hardware encoder (see substream.h):
+      // prologue (header, DCs, AC bit depths), then the sub-streams of the bit plane engines.
+      sub_segment_begin(PtrCoding);
       DCEncoding(PtrCoding, BlockString, BlockCodingInfo);
+      sub_dc_end();
 
       if((PtrCoding->SegmentFull == FALSE) &&  // if (1) the segment is not full and (2) the DCstop is not true, continue AC coding.
         // Otherwise jump to the codeline that update the header information, block counters, etc.
@@ -449,6 +454,9 @@ void EncoderEngine(StructCodingPara * PtrCoding)
          free(BlockCodingInfo) ;
            // Update the bitstream struct.
       }
+
+      // Merge: the sub-streams in the order of the segment, then the byte limit
+      sub_segment_end(PtrCoding);
 
       if(PtrCoding->PtrHeader->Header.Part1.EngImgFlg == TRUE)
          break;

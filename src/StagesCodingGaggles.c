@@ -18,6 +18,7 @@ Nov. 3, 2006
 #include "global.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "substream.h"
 
 extern void RiceCoding(uint8_t InputVal, uint8_t BitLength, uint8_t *Option, StructCodingPara *PtrCoding);
 
@@ -27,7 +28,8 @@ void StagesEnCodingGaggles1(StructCodingPara *PtrCoding,
                             BitPlaneBits *BlockInfo,
                             int BlocksInGaggles,
                             uint8_t Option[],
-                            BOOL FlagCodeOptionOutput[])
+                            BOOL FlagCodeOptionOutput[],
+                            int BlockStartIndex)
 {
     int bi; // Block index
     int si; // Symbol index
@@ -37,6 +39,9 @@ void StagesEnCodingGaggles1(StructCodingPara *PtrCoding,
         (PtrCoding->PtrHeader->Header.Part2.BitPlaneStop_5Bits == PtrCoding->BitPlane - 1 ||
             PtrCoding->altStageStop))
         return;
+
+    // Sub-stream of the bit plane engine of this gaggle (hardware encoder, see substream.h)
+    sub_select(PtrCoding, 1, (uint32_t)BlockStartIndex);
 
     for (bi = 0; bi < BlocksInGaggles; bi++)
     {
@@ -102,7 +107,8 @@ void StagesEnCodingGaggles2(StructCodingPara *PtrCoding,
                             BitPlaneBits *BlockInfo,
                             int BlocksInGaggles,
                             uint8_t Option[],
-                            BOOL FlagCodeOptionOutput[])
+                            BOOL FlagCodeOptionOutput[],
+                            int BlockStartIndex)
 {
     int bi; // Block index
     int si; // Symbol index
@@ -112,6 +118,9 @@ void StagesEnCodingGaggles2(StructCodingPara *PtrCoding,
         (PtrCoding->PtrHeader->Header.Part2.BitPlaneStop_5Bits == PtrCoding->BitPlane - 1 ||
         PtrCoding->altStageStop))
         return;
+
+    // Sub-stream of the bit plane engine of this gaggle (hardware encoder, see substream.h)
+    sub_select(PtrCoding, 2, (uint32_t)BlockStartIndex);
     
     for (bi = 0; bi < BlocksInGaggles; bi++)
     {
@@ -164,7 +173,8 @@ void StagesEnCodingGaggles3(StructCodingPara *PtrCoding,
                             BitPlaneBits *BlockInfo,
                             int BlocksInGaggles,
                             uint8_t Option[],
-                            BOOL FlagCodeOptionOutput[])
+                            BOOL FlagCodeOptionOutput[],
+                            int BlockStartIndex)
 {
     int bi; // Block index
     int si; // Symbol index
@@ -174,6 +184,9 @@ void StagesEnCodingGaggles3(StructCodingPara *PtrCoding,
         (PtrCoding->PtrHeader->Header.Part2.BitPlaneStop_5Bits == PtrCoding->BitPlane - 1 ||
             PtrCoding->altStageStop))
         return;
+
+    // Sub-stream of the bit plane engine of this gaggle (hardware encoder, see substream.h)
+    sub_select(PtrCoding, 3, (uint32_t)BlockStartIndex);
     
     for (bi = 0; bi < BlocksInGaggles; bi++)
     {

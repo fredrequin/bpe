@@ -18,6 +18,7 @@ Nov. 3, 2006
 #include <stdio.h>
 #include <stdlib.h>
 #include "global.h"
+#include "substream.h"
 
 const int bit2_pattern[] = {0, 2, 1, 3};
 const int bit3_pattern[] = {1, 4, 0, 5, 2, 6, 3, 7};
@@ -29,19 +30,22 @@ extern void StagesEnCodingGaggles1(StructCodingPara *PtrCoding,
                          BitPlaneBits *BlockInfo,
                          int BlocksInGaggles,
                          uint8_t Option[],
-                         BOOL FlagCodeOptionOutput[]);
+                         BOOL FlagCodeOptionOutput[],
+                         int BlockStartIndex);
 
 extern void StagesEnCodingGaggles2(StructCodingPara *PtrCoding,
                          BitPlaneBits *BlockInfo,
                          int BlocksInGaggles,
                          uint8_t Option[],
-                         BOOL FlagCodeOptionOutput[]);
+                         BOOL FlagCodeOptionOutput[],
+                         int BlockStartIndex);
 
 extern void StagesEnCodingGaggles3(StructCodingPara *PtrCoding,
                          BitPlaneBits *BlockInfo,
                          int BlocksInGaggles,
                          uint8_t Option[],
-                         BOOL FlagCodeOptionOutput[]);
+                         BOOL FlagCodeOptionOutput[],
+                         int BlockStartIndex);
 
 
 
@@ -538,6 +542,9 @@ void RefBitsEn(BitPlaneBits * BlockInfo,
 
    for (i = 0; i < PtrCoding->PtrHeader->Header.Part3.S_20Bits; i ++)
    {
+      // Sub-stream of the bit plane engine of this block (hardware encoder, see substream.h)
+      sub_select(PtrCoding, 4, (uint32_t)i);
+
       // encoding TypeP first.
       if (BlockInfo[i].RefineBits.RefineParent.ParentSymbolLength > 0)
       {
@@ -607,7 +614,8 @@ void StagesEnCoding(StructCodingPara *PtrCoding,
         CodingOptions(PtrCoding, &(BlockInfo[BlockStartIndex]), BlocksInGaggle, (CodeOptionsAllGaggles[GaggleIndex]));
 
         StagesEnCodingGaggles1(PtrCoding, &(BlockInfo[BlockStartIndex]),
-                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex]);
+                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex],
+                               BlockStartIndex);
     }
 
     for (GaggleIndex = 0; GaggleIndex < TotalGaggles; GaggleIndex ++)
@@ -617,7 +625,8 @@ void StagesEnCoding(StructCodingPara *PtrCoding,
                         ? GAGGLE_SIZE : PtrCoding->PtrHeader->Header.Part3.S_20Bits - BlockStartIndex;
 
         StagesEnCodingGaggles2(PtrCoding, &(BlockInfo[BlockStartIndex]),
-                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex]);
+                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex],
+                               BlockStartIndex);
     }
 
     for (GaggleIndex = 0; GaggleIndex < TotalGaggles; GaggleIndex ++)
@@ -627,7 +636,8 @@ void StagesEnCoding(StructCodingPara *PtrCoding,
                         ? GAGGLE_SIZE : PtrCoding->PtrHeader->Header.Part3.S_20Bits - BlockStartIndex;
 
         StagesEnCodingGaggles3(PtrCoding, &(BlockInfo[BlockStartIndex]),
-                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex]);
+                               BlocksInGaggle, CodeOptionsAllGaggles[GaggleIndex], OptionHitFlag[GaggleIndex],
+                               BlockStartIndex);
     }
     RefBitsEn(BlockInfo, PtrCoding);
 

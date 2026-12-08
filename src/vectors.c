@@ -49,6 +49,26 @@ static const VecDesc desc[VEC_COUNT] =
                                                   "IEEE 754 single precision bit pattern" },
    { "dwt_ac_float.hex",    VEC_W_FLOAT,       0, "float DWT: AC coefficients before rounding, 63 per block in "
                                                   "coding order (same as dwt_ac.hex), IEEE 754 single precision bit pattern" },
+   { "sub_prologue.hex",    VEC_W_SUB,         0, "prologue sub-stream (header, coded DCs, coded BitDepthAC_Block), "
+                                                  "64-bit words MSB first, one sub-stream per segment" },
+   { "merge_cmd.hex",       VEC_W_MERGE_CMD,   0, "merge commands: source of each sub-stream in the order of the segment "
+                                                  "(0: prologue, 1+e: bit plane engine e), 1F: end of the segment" },
+   { "sub_eng0.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 0, 64-bit words MSB first" },
+   { "sub_eng1.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 1, 64-bit words MSB first" },
+   { "sub_eng2.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 2, 64-bit words MSB first" },
+   { "sub_eng3.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 3, 64-bit words MSB first" },
+   { "sub_eng4.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 4, 64-bit words MSB first" },
+   { "sub_eng5.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 5, 64-bit words MSB first" },
+   { "sub_eng6.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 6, 64-bit words MSB first" },
+   { "sub_eng7.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 7, 64-bit words MSB first" },
+   { "sub_eng8.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 8, 64-bit words MSB first" },
+   { "sub_eng9.hex",        VEC_W_SUB,         0, "bit plane sub-streams of engine 9, 64-bit words MSB first" },
+   { "sub_eng10.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 10, 64-bit words MSB first" },
+   { "sub_eng11.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 11, 64-bit words MSB first" },
+   { "sub_eng12.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 12, 64-bit words MSB first" },
+   { "sub_eng13.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 13, 64-bit words MSB first" },
+   { "sub_eng14.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 14, 64-bit words MSB first" },
+   { "sub_eng15.hex",       VEC_W_SUB,         0, "bit plane sub-streams of engine 15, 64-bit words MSB first" },
 };
 
 /* Run-time state */
@@ -69,7 +89,7 @@ static int is_float_file(int id)
  * header. Returns 0 on success, 1 if a file cannot be created; in that case the
  * files already opened are closed and the vectors stay disabled.
  */
-int vec_open(const char *dir, int float_dwt)
+int vec_open(const char *dir, int float_dwt, int engines)
 {
    char path[1024];
    int  id;
@@ -79,6 +99,8 @@ int vec_open(const char *dir, int float_dwt)
    {
       if (!float_dwt && is_float_file(id))
          continue;                              /* integer DWT: no float files */
+      if (id >= VEC_SUB_ENG0 && id - VEC_SUB_ENG0 >= engines)
+         continue;                              /* engines not used */
 
       snprintf(path, sizeof(path), "%s/%s", dir, desc[id].file);
       if ((fp[id] = fopen(path, "w")) == NULL)
@@ -164,6 +186,19 @@ void vec_put(VecId id, int64_t value)
       abort();
    }
    fprintf(fp[id], "%0*llX\n", (w + 3) / 4, (unsigned long long)((uint64_t)value & mask));
+}
+
+/* Writes one 64-bit word (16 hexadecimal digits): files of width 64 only */
+void vec_put_u64(VecId id, uint64_t value)
+{
+   if (!active || fp[id] == NULL)
+      return;
+   if (desc[id].width != 64)
+   {
+      fprintf(stderr, "vectors: %s: not a 64-bit file\n", desc[id].file);
+      abort();
+   }
+   fprintf(fp[id], "%016llX\n", (unsigned long long)value);
 }
 
 /*

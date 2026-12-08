@@ -16,6 +16,7 @@ Nov. 3, 2006
 */
 #include <stdlib.h>
 #include "global.h"
+#include "substream.h"
 
 void OutputCodeWord(StructCodingPara * Ptr)
 {
@@ -43,6 +44,11 @@ void BitsOutput(StructCodingPara *Ptr, uint32_t bit, int length)
     uint32_t bit_mask;
 
     if (length == 0) return;
+
+    // Inside a segment, the bits go to the current sub-stream; the segment is
+    // written (byte limit included) by sub_segment_end(), see substream.h.
+    if (sub_capture(bit, length)) return;
+
     if (Ptr->SegmentFull == TRUE) return;
     
     // determine if there is limitation on the total number of bytes output in this segment.

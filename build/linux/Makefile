@@ -13,7 +13,7 @@ LDFLAGS  = $(AFLAGS)
 ###############################################
 OBJS     = AC_BitPlaneCoding.o StagesCodingGaggles.o header.o AdjustOutput.o bitsIO.o lifting_97M.o \
            BPEBlockCoding.o bpe_decoder.o lifting_97f.o CoeffGroup.o bpe_encoder.o main.o DC_EnDeCoding.o \
-           errorhandle.o ricecoding.o PatternCoding.o getopt.o waveletbpe.o vectors.o
+           errorhandle.o ricecoding.o PatternCoding.o getopt.o waveletbpe.o vectors.o substream.o
 
 ###############################################
 all: $(PROJECT); rm -f $(OBJS)
@@ -84,3 +84,6 @@ clean:
 
 vectors.o : $(SRC_PATH)/vectors.c
 	$(CC) $(CFLAGS) $(SRC_PATH)/vectors.c
+
+substream.o : $(SRC_PATH)/substream.c
+	$(CC) $(CFLAGS) $(SRC_PATH)/substream.c
